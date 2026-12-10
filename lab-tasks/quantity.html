@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quantity Stepper</title>
+</head>
+<body>
+
+    <h2>Quantity Stepper</h2>
+
+    <button onclick="decrease()">-</button>
+    <span id="quantity">1</span>
+    <button onclick="increase()">+</button>
+
+    <script>
+
+        var quantity = 1;
+
+        function increase() {
+            quantity++;
+            document.getElementById("quantity").innerHTML = quantity;
+        }
+
+        function decrease() {
+            if (quantity > 1) {
+                quantity--;
+            }
+            document.getElementById("quantity").innerHTML = quantity;
+        }
+
+    </script>
+
+</body>
+</html>
+

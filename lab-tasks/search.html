@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Product Search</title>
+</head>
+<body>
+
+    <h2>Product Search</h2>
+
+    <input type="text" id="search" 
+           placeholder="Search products"
+           oninput="searchProduct()">
+
+    <ul id="products">
+        <li>Shirt</li>
+        <li>Jeans</li>
+        <li>Shoes</li>
+        <li>Handbag</li>
+        <li>Watch</li>
+        <li>Perfume</li>
+        <li>Jacket</li>
+        <li>Sweater</li>
+        <li>Sunglasses</li>
+        <li>Scarf</li>
+    </ul>
+
+    <script>
+
+        function searchProduct() {
+
+            var search = document.getElementById("search").value.toLowerCase();
+
+            var products = document.getElementById("products").getElementsByTagName("li");
+
+            for (var i = 0; i < products.length; i++) {
+
+                var name = products[i].innerHTML.toLowerCase();
+
+                if (name.includes(search)) {
+                    products[i].style.display = "";
+                }
+                else {
+                    products[i].style.display = "none";
+                }
+            }
+        }
+
+    </script>
+
+</body>
+</html>
