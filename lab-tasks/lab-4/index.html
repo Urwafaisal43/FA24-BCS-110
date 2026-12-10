@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product List</title>
+</head>
+<body>
+
+    <h2>Product List</h2>
+
+    <ul id="products"></ul>
+
+    <script>
+
+        fetch("/api/products")
+        .then(function(response) {
+            return response.json();
+        })
+        .then(function(data) {
+
+            var list = document.getElementById("products");
+
+            for (var i = 0; i < data.length; i++) {
+
+                list.innerHTML += "<li>" + data[i].name
+                + " - Rs. " + data[i].price + "</li>";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
