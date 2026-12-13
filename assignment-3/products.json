@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "name": "2 Piece Grip Suit- Embellished (Pret)",
+        "price": 11990,
+        "image": "images/product1.jpg"
+    },
+    {
+        "id": 2,
+        "name": "2 Piece Silk Suit- Embroidered (Pret)",
+        "price": 12990,
+        "image": "images/product2.jpg"
+    },
+    {
+        "id": 3,
+        "name": "Silk Kaftan- Embellished (Pret)",
+        "price": 8990,
+        "image": "images/product3.jpg"
+    },
+    {
+        "id": 4,
+        "name": "2 Piece Silk Suit- Embellished (Pret)",
+        "price": 9990,
+        "image": "images/product4.jpg"
+    }
+]
