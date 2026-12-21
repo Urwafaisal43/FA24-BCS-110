@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart - Limelight</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top-header">
+
+        <a href="index.html">
+            <img src="images/logo.svg" class="logo" alt="Limelight">
+        </a>
+
+        <div class="right-icons">
+            <a href="cart.html" class="cart-link">
+                <i class="bi bi-bag"></i>
+                <span id="cart-count">0</span>
+            </a>
+        </div>
+
+    </header>
+
+    <main class="cart-page">
+
+        <a href="index.html">Continue Shopping</a>
+
+        <h1>Shopping Cart</h1>
+
+        <div id="cart-items"></div>
+
+        <h2 id="cart-total">Total: Rs. 0</h2>
+
+        <hr>
+
+        <h2>Checkout</h2>
+
+        <form id="checkout-form" onsubmit="validateCheckout(event)" novalidate>
+
+            <label>Name</label>
+            <input type="text" id="name">
+            <p class="error" id="name-error"></p>
+
+            <label>Email</label>
+            <input type="text" id="email">
+            <p class="error" id="email-error"></p>
+
+            <label>Phone</label>
+            <input type="text" id="phone">
+            <p class="error" id="phone-error"></p>
+
+            <label>Address</label>
+            <textarea id="address"></textarea>
+            <p class="error" id="address-error"></p>
+
+            <button type="submit" class="add-cart-button">
+                PLACE ORDER
+            </button>
+
+            <p id="order-message"></p>
+
+        </form>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
