@@ -1,0 +1,26 @@
+<%- include("../partials/header") %>
+
+<main class="admin-page small">
+
+<h1>ADMIN LOGIN</h1>
+
+<% if (errors.length > 0) { %>
+<div class="error-box">
+<% errors.forEach(function(error) { %>
+<p><%= error %></p>
+<% }) %>
+</div>
+<% } %>
+
+<form action="/admin/login" method="POST" class="admin-form">
+
+<label for="password">Password</label>
+<input type="password" id="password" name="password">
+
+<button type="submit" class="black-button">LOGIN</button>
+
+</form>
+
+</main>
+
+<%- include("../partials/footer") %>

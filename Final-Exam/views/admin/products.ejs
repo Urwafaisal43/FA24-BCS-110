@@ -1,0 +1,44 @@
+<%- include("../partials/header") %>
+
+<main class="admin-page">
+
+<div class="admin-top">
+<h1>MANAGE PRODUCTS</h1>
+<div class="admin-buttons">
+<form action="/admin/logout" method="POST">
+<button type="submit" class="black-button">LOGOUT</button>
+</form>
+</div>
+</div>
+
+<% success.forEach(function(message) { %>
+<p class="success-box"><%= message %></p>
+<% }) %>
+
+<div class="table-box">
+<table class="admin-table">
+
+<tr>
+<th>Image</th>
+<th>Name</th>
+<th>Category</th>
+<th>Price</th>
+<th>Stock</th>
+</tr>
+
+<% products.forEach(function(product) { %>
+<tr>
+<td><img src="<%= product.image %>" alt=""></td>
+<td><%= product.name %></td>
+<td><%= product.category %></td>
+<td>Rs. <%= product.price.toFixed(2) %></td>
+<td><%= product.stock %></td>
+</tr>
+<% }) %>
+
+</table>
+</div>
+
+</main>
+
+<%- include("../partials/footer") %>
