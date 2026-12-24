@@ -1038,3 +1038,54 @@ font-size: 10px;
     }
 
 }
+
+
+/* Final: stock text, empty message, error pages */
+
+.empty-message {
+    width: 100%;
+    text-align: center;
+    padding: 50px 0;
+    font-size: 18px;
+}
+
+.stock-text {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.stock-text.in {
+    color: #2e7d32;
+}
+
+.stock-text.out {
+    color: #c8342d;
+}
+
+.message-page {
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.message-page h1 {
+    font-size: 70px;
+    font-weight: 600;
+}
+
+.message-page h2 {
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.black-button {
+    display: inline-block;
+    background: #1d1d1d;
+    color: white;
+    border: 0;
+    border-radius: 9px;
+    padding: 12px 24px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-decoration: none;
+}

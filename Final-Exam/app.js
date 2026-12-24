@@ -16,6 +16,20 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/", shopRoutes);
 
+// No route matched the URL
+app.use(function(req, res) {
+    res.status(404).render("404", {
+        title: "Page not found",
+        message: "Page not found"
+    });
+});
+
+// Error handler: four parameters, always last
+app.use(function(error, req, res, next) {
+    console.error(error);
+    res.status(500).render("500", { title: "Something went wrong" });
+});
+
 connectDB().then(function() {
 
     app.listen(PORT, function() {

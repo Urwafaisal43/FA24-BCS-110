@@ -8,11 +8,9 @@
 
 <a href="/">Home</a>
 <span>›</span>
-<span>Women</span>
+<span><%= product.category %></span>
 <span>›</span>
-<span>Unstitched</span>
-<span>›</span>
-<span>Embroidered</span>
+<span><%= product.name %></span>
 
 </div>
 
@@ -23,10 +21,7 @@
 
 <div class="thumbnail-grid">
 
-<img src="/images/product1.jpg" alt="Product">
-<img src="/images/product2.jpg" alt="Product">
-<img src="/images/product3.jpg" alt="Product">
-<img src="/images/product4.jpg" alt="Product">
+<img src="<%= product.image %>" alt="<%= product.name %>">
 
 </div>
 
@@ -35,21 +30,9 @@
 
 <h2>Description</h2>
 
-<h3>Shirt</h3>
+<p><%= product.description %></p>
 
-<p>
-Solid long shirt with a collared V-neckline,
-cut-dana, bead, and sequin embellishments along
-the collar and sleeve hems.
-</p>
-
-<p>Fabric: Grip</p>
-
-<h3>Trousers</h3>
-
-<p>
-Solid wide-leg trousers with an elasticized waistband.
-</p>
+<p>Category: <%= product.category %></p>
 
 </div>
 
@@ -58,21 +41,27 @@ Solid wide-leg trousers with an elasticized waistband.
 
 <div class="main-product-image">
 
-<img src="/images/product1.jpg" alt="Product">
+<img src="<%= product.image %>" alt="<%= product.name %>">
 
 </div>
 
 
 <div class="product-info">
 
-<h1>2 Piece Grip Suit- Embellished (Pret)</h1>
+<h1><%= product.name %></h1>
 
 <div class="price-row">
 
-<h2>Rs. 11,990</h2>
+<h2>Rs. <%= product.price.toFixed(2) %></h2>
 <span>FREE DELIVERY</span>
 
 </div>
+
+<% if (product.stock > 0) { %>
+<p class="stock-text in">In stock</p>
+<% } else { %>
+<p class="stock-text out">Out of stock</p>
+<% } %>
 
 <p class="label">SIZE</p>
 
