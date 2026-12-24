@@ -3,6 +3,7 @@ require("dotenv").config({ quiet: true });
 const express = require("express");
 const path = require("path");
 
+const connectDB = require("./db");
 const shopRoutes = require("./routes/shop");
 
 const app = express();
@@ -15,6 +16,10 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/", shopRoutes);
 
-app.listen(PORT, function() {
-    console.log("Server is running on port " + PORT);
+connectDB().then(function() {
+
+    app.listen(PORT, function() {
+        console.log("Server is running on port " + PORT);
+    });
+
 });
