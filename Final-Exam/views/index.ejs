@@ -210,9 +210,38 @@
 <h1>NEW ARRIVALS</h1>
 </div>
 
-<% if (products.length === 0) { %>
+<div class="arrival-content">
+
+<form action="/#new-arrivals" method="GET" class="search-form">
+
+<input type="text" name="q" value="<%= q %>" placeholder="Search products">
+
+<select name="category">
+<option value="">All categories</option>
+<% categories.forEach(function(item) { %>
+<option value="<%= item %>" <%= item === category ? "selected" : "" %>><%= item %></option>
+<% }) %>
+</select>
+
+<select name="sort">
+<option value="newest" <%= sort === "newest" ? "selected" : "" %>>Newest</option>
+<option value="price_asc" <%= sort === "price_asc" ? "selected" : "" %>>Price: low to high</option>
+<option value="price_desc" <%= sort === "price_desc" ? "selected" : "" %>>Price: high to low</option>
+</select>
+
+<button type="submit" class="black-button">SEARCH</button>
+
+</form>
+
+<p class="result-count">Showing <%= products.length %> of <%= total %> products</p>
+
+<% if (categories.length === 0) { %>
 
 <p class="empty-message">No products available</p>
+
+<% } else if (total === 0) { %>
+
+<p class="empty-message">No products match your search</p>
 
 <% } else { %>
 
@@ -225,6 +254,11 @@
 
 <div class="product-image">
 <img src="<%= product.image %>" alt="<%= product.name %>">
+<% if (product.stock === 0) { %>
+<span class="stock-label out">Out of stock</span>
+<% } else if (product.stock < lowStock) { %>
+<span class="stock-label low">Low stock</span>
+<% } %>
 <span class="mini-bag">
 <i class="bi bi-bag-plus"></i>
 </span>
@@ -240,7 +274,29 @@
 
 </div>
 
+<div class="page-links">
+
+<% if (page > 1) { %>
+<a href="<%= pageLink(page - 1) %>">Previous</a>
+<% } else { %>
+<span class="disabled">Previous</span>
 <% } %>
+
+<% for (let i = 1; i <= totalPages; i++) { %>
+<a href="<%= pageLink(i) %>" class="<%= i === page ? "current" : "" %>"><%= i %></a>
+<% } %>
+
+<% if (page < totalPages) { %>
+<a href="<%= pageLink(page + 1) %>">Next</a>
+<% } else { %>
+<span class="disabled">Next</span>
+<% } %>
+
+</div>
+
+<% } %>
+
+</div>
 
 </section>
 
