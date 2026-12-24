@@ -5,6 +5,7 @@
 <div class="admin-top">
 <h1>MANAGE PRODUCTS</h1>
 <div class="admin-buttons">
+<a href="/admin/products/new" class="black-button">ADD PRODUCT</a>
 <form action="/admin/logout" method="POST">
 <button type="submit" class="black-button">LOGOUT</button>
 </form>
@@ -24,6 +25,7 @@
 <th>Category</th>
 <th>Price</th>
 <th>Stock</th>
+<th>Actions</th>
 </tr>
 
 <% products.forEach(function(product) { %>
@@ -33,6 +35,12 @@
 <td><%= product.category %></td>
 <td>Rs. <%= product.price.toFixed(2) %></td>
 <td><%= product.stock %></td>
+<td class="actions">
+<a href="/admin/products/<%= product._id %>/edit" class="small-button">Edit</a>
+<form action="/admin/products/<%= product._id %>/delete" method="POST">
+<button type="submit" class="small-button red">Delete</button>
+</form>
+</td>
 </tr>
 <% }) %>
 

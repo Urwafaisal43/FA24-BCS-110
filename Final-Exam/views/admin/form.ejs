@@ -1,0 +1,52 @@
+<%- include("../partials/header") %>
+
+<main class="admin-page small">
+
+<div class="admin-top">
+<h1><%= heading %></h1>
+<form action="/admin/logout" method="POST">
+<button type="submit" class="black-button">LOGOUT</button>
+</form>
+</div>
+
+<% if (errors.length > 0) { %>
+<div class="error-box">
+<% errors.forEach(function(error) { %>
+<p><%= error %></p>
+<% }) %>
+</div>
+<% } %>
+
+<form action="<%= action %>" method="POST" class="admin-form" novalidate>
+
+<label for="name">Name</label>
+<input type="text" id="name" name="name" value="<%= product.name %>">
+
+<label for="price">Price (Rs.)</label>
+<input type="text" id="price" name="price" value="<%= product.price %>">
+
+<label for="category">Category</label>
+<select id="category" name="category">
+<option value="">Choose a category</option>
+<% categories.forEach(function(item) { %>
+<option value="<%= item %>" <%= item === product.category ? "selected" : "" %>><%= item %></option>
+<% }) %>
+</select>
+
+<label for="image">Image path (example: /images/product1.jpg)</label>
+<input type="text" id="image" name="image" value="<%= product.image %>">
+
+<label for="description">Description</label>
+<textarea id="description" name="description" rows="4"><%= product.description %></textarea>
+
+<label for="stock">Stock</label>
+<input type="text" id="stock" name="stock" value="<%= product.stock %>">
+
+<button type="submit" class="black-button">SAVE</button>
+<a href="/admin/products" class="black-button">CANCEL</a>
+
+</form>
+
+</main>
+
+<%- include("../partials/footer") %>
